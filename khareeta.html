@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة فريقك الرقمي</title>
+<meta name="claude:search" content="أداة عربية مجانية ترسم خريطة فريق من موظفي الذكاء الاصطناعي لمشروعك. تختار نوع المشروع والمهام التي تتعبك، فتظهر خريطة مرسومة بأقسامك وموظفيك، وبمن تبدأ، وتعليمات جاهزة للنسخ في ChatGPT أو Claude أو Gemini. AI team planner, prompt builder, illustrated map.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="أجب عن 3 أسئلة، واحصل على خريطة فريق من الذكاء الاصطناعي يناسب مشروعك، مع تعليمات جاهزة لكل موظف. مجانًا وبلا تسجيل.">
+<meta name="theme-color" content="#bfe3e3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="خريطة فريقك الرقمي">
+<meta property="og:description" content="أجب عن 3 أسئلة، واحصل على خريطة فريق من الذكاء الاصطناعي يناسب مشروعك، مع تعليمات جاهزة لكل موظف. مجانًا وبلا تسجيل.">
+<meta property="og:image" content="https://abrar-tours.vercel.app/og-khareeta.jpg">
+<meta property="og:url" content="https://abrar-tours.vercel.app/khareeta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="khareeta-assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="khareeta-assets/fonts.css">
+<style>
+:root{color-scheme:light;--sea:#bfe3e3;--land:#fffaf1;--ink:#26383d;--teal:#137f88;--coral:#f08d7c;--o:#3fb1ba;--m:#f08d7c;--f:#79c4a4;--r:#6f9fc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 84px}
+body{margin:0;background:var(--land);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Changa,"IBM Plex Sans Arabic",sans-serif;font-weight:800;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);overflow:hidden}
+header .wrap{padding-top:26px}
+header h1{font-size:clamp(34px,6vw,54px)}
+header p{font-size:18px;max-width:34em;margin-top:6px}
+#scene{overflow:visible;display:block;width:100%;aspect-ratio:1200/330;max-height:220px;margin-top:6px;}
+</style>
+<header>
+  <div class="wrap">
+    <h1>خريطة فريقك الرقمي</h1>
+    <p>أجب عن 3 أسئلة، وشاهد فريقك يُرسم على الخريطة، ثم انسخ تعليمات كل موظف جاهزة.</p>
+  </div>
+  <svg id="scene" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:22px 40px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{padding:0;font:800 clamp(22px,2.6vw,28px)/1.35 Changa,sans-serif;margin-bottom:4px}
+.hint{color:#51656b;font-size:16px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:8px;min-height:46px;padding:7px 15px;border:2px solid var(--ink);background:#fff;font-weight:400;line-height:1.45}
+.chip input:checked+span{background:var(--c,var(--ink));color:var(--tc,#fff);font-weight:700}
+.chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.dep{margin:14px 0 8px;font-weight:700;display:flex;gap:8px;align-items:center}
+.dep i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.txt{display:block;width:100%;min-height:48px;padding:9px 13px;border:2px solid var(--ink);background:#fff;font-size:17px;border-radius:0}
+label.f{display:block;font-weight:600;margin:14px 0 5px}
+.link{border:0;background:none;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.map{background:var(--sea);border:3px solid var(--ink);line-height:0}
+.map svg{width:100%;height:auto;display:block}
+.pop{animation:pop .45s cubic-bezier(.2,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}}
+.under{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;padding:9px 20px}
+.btn.alt{background:#fff;color:var(--ink)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px}.mapcol{position:sticky;top:16px;align-self:start}.mapcol .map{width:fit-content;max-width:100%;margin-inline:auto}.mapcol .map svg{width:auto;max-width:100%;height:calc(100vh - 106px);min-height:560px}.under{justify-content:center}}
+</style>
+<main class="wrap">
+  <form id="q">
+    <fieldset>
+      <legend>ما نوع مشروعك؟</legend>
+      <p class="hint">اختر الأقرب، ولو لم يكن مطابقًا.</p>
+      <div class="chips" id="types"></div>
+      <label class="f" for="name">اسم المشروع <span style="font-weight:400">(اختياري)</span></label>
+      <input class="txt" id="name" maxlength="28" autocomplete="off">
+    </fieldset>
+    <fieldset id="s2" hidden>
+      <legend>ما الذي يتعبك فيه؟</legend>
+      <p class="hint">اختر ما يتكرر معك كل أسبوع. كل اختيار يضيف موظفًا إلى الخريطة، ومع الثاني ينضم موظف التقرير.</p>
+      <button type="button" class="link" id="sug">لا أعرف، اقترح لي ثلاثة</button>
+      <div id="tasks"></div>
+    </fieldset>
+    <fieldset id="s3" hidden>
+      <legend>أيها يأخذ أكثر وقتك؟</legend>
+      <p class="hint">هذا أول موظف تشغّله.</p>
+      <div class="chips" id="firsts"></div>
+    </fieldset>
+  </form>
+  <section class="mapcol" id="mapbox" aria-label="خريطة الفريق">
+    <div class="map" id="map"></div>
+    <div class="under" id="under" hidden>
+      <button type="button" class="btn alt" id="img">حوّلها إلى صورة</button>
+      <button type="button" class="btn alt" id="reset">ابدأ من جديد</button>
+    </div>
+  </section>
+</main>
+
+<style>
+#team{background:#e4f1ee;border-top:3px solid var(--ink);padding-block:36px 44px}
+#team .lead{margin:6px 0 18px;max-width:40em}
+.sheet{background:#fff;border:2px solid var(--ink);margin-bottom:22px}
+.sheet summary,.emp summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:12px;font-weight:700;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-inline-start:auto;flex:none;width:11px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}
+[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.in{padding:0 16px 16px}
+.emps{display:grid;gap:12px}
+.emp{background:#fff;border:2px solid var(--ink);border-top:7px solid var(--c)}
+.num{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--c);display:grid;place-items:center;font:800 18px/1 Changa,sans-serif}
+.nm{font:700 20px/1.35 Changa,sans-serif}.nm small{display:block;font:400 15px/1.5 "IBM Plex Sans Arabic",sans-serif;color:#51656b}
+.tag{flex:none;background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:2px 10px}
+dl{margin:0 0 12px}dt{font-weight:700;margin-top:6px}dd{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f5;border-right:4px solid var(--teal);margin:12px 0 0;padding:14px;font:400 16px/1.75 "IBM Plex Sans Arabic",sans-serif;max-height:340px;overflow-y:auto}
+.steps{margin:0;padding-inline-start:22px}.steps li{margin-bottom:8px}
+#team a{color:var(--teal);font-weight:700}
+.cols{display:grid;gap:30px;margin-top:34px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;gap:52px}}
+#bar{position:sticky;bottom:0;background:var(--ink);color:#fff;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:12px;padding-block:9px}
+#bar b{font:700 18px/1.3 Changa,sans-serif;margin-inline-end:auto}
+#bar button{border:0;background:#fff;color:var(--ink);font-weight:700;padding:6px 18px}
+@media(min-width:900px){#bar{display:none}}
+dialog{border:3px solid var(--ink);padding:16px;background:var(--land);color:var(--ink);max-width:min(94vw,470px);max-height:94vh}
+dialog::backdrop{background:#26383dbf}
+dialog img{display:block;width:auto;max-width:100%;max-height:66vh;margin:10px auto}
+footer{background:var(--ink);color:#fff;padding-block:26px}
+footer a{color:#bfe3e3;font-weight:700}
+[hidden]{display:none!important}
+</style>
+<section id="team" hidden>
+  <div class="wrap">
+    <h2 id="tt"></h2>
+    <p class="lead" id="tl"></p>
+    <details class="sheet" id="sheet">
+      <summary>أكمل ورقة مشروعك، فتدخل في كل التعليمات</summary>
+      <div class="in">
+        <p class="hint">ما تتركه فارغًا سيسألك عنه الموظف. وستجد في النص أسطرًا أخرى فارغة، فأكملها بعد اللصق. لا تكتب كلمات مرور أو أرقام حسابات.</p>
+        <label class="f" for="sell">ماذا تقدّم، وبكم؟</label><textarea class="txt" id="sell" rows="2" autocomplete="off"></textarea>
+        <label class="f" for="cur">العملة</label><input class="txt" id="cur" autocomplete="off">
+        <label class="f" for="tone">نبرة الكلام ولهجته</label><input class="txt" id="tone" placeholder="مثل: ودودة، بلهجة بيضاء" autocomplete="off">
+      </div>
+    </details>
+    <div class="emps" id="emps"></div>
+    <div class="cols">
+      <div><h2>كيف تشغّل أول موظف؟</h2>
+        <ol class="steps">
+          <li>انسخ تعليماته من البطاقة. ورقة مشروعك تُنسخ معها.</li>
+          <li>افتح محادثة جديدة في <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> أو <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> أو <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>، والصقها كأول رسالة.</li>
+          <li>أعطه بيانات اليوم، وراجع ما يكتبه قبل أن تعتمده.</li>
+          <li>في نهاية اليوم اكتب له: «تسليم اليوم». ثم أعطِ الأسطر لموظف التقرير.</li>
+        </ol></div>
+      <div><h2>قبل أن تعتمد عليه</h2>
+        <ul class="steps">
+          <li>الموظف هنا محادثة تشغّلها أنت، وليس نظامًا يعمل وحده.</li>
+          <li>قد يخطئ في الأرقام، فراجعها. ولا يغني عن محاسب أو محامٍ.</li>
+          <li>استخدم رقم الطلب بدل اسم العميل، واحذف أرقام الجوال والعناوين.</li>
+          <li>اترك لنفسك الخصومات واسترجاع المبالغ والشكاوى.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <p>تريد أن ترى فريقًا كاملًا يعمل يومًا واحدًا في متجر؟ <a id="guide" href="https://alabaster-bathroom-31a.notion.site/440cc8e14aa4810aba57c46e940bb2e0" target="_blank" rel="noopener">افتح الدليل</a></p>
+  <p style="margin-top:8px">إعداد أبرار الهتار، AI للعمل. <a href="https://www.instagram.com/a_h_alhitar/" target="_blank" rel="noopener">إنستغرام</a>. تعمل الأداة داخل متصفحك فقط: ما تكتبه لا يُحفظ ولا يُرسل إلى أحد، ويختفي عند إغلاق الصفحة. نوع المشروع والمهام التي تختارها تظهر في رابط الصفحة فقط، حتى لا تضيع خريطتك.</p>
+</div></footer>
+<div id="bar" hidden><div class="wrap"><b id="bn"></b><button type="button" id="go">اعرض فريقي</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" style="font-size:22px">خريطتك جاهزة</h2><p>اضغط «احفظ الصورة». وإذا لم يعمل الزر داخل إنستغرام، فاضغط مطولًا على الصورة أو خذ لقطة شاشة.</p><img id="png" alt="خريطة فريقك الرقمي"><div class="under"><button type="button" class="btn" id="keep">احفظ الصورة</button><button type="button" class="btn alt" id="close">إغلاق</button></div></dialog>
+
+<script src="khareeta-assets/data.js"></script>
+<script src="khareeta-assets/app.js"></script>
+</body>
+</html>
